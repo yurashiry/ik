@@ -239,11 +239,16 @@ tr:last-child td{border:0}
 .fb select:focus,.fb textarea:focus{border-color:var(--mint);box-shadow:0 0 0 3px rgba(168,242,211,.15)}
 .fb input[aria-invalid=true]{border-color:#ffb38a}
 .fb-bottom{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:22px}
-.fb-ts{margin-top:20px;min-height:65px}
 .fb-msg{font-size:13px;line-height:1.55;color:var(--muted);flex:1 1 260px;border-radius:12px;padding:2px 0}
 .fb-msg.err{color:#ffc9a8}
-.fb-msg.ok{color:#dcfff0;background:rgba(168,242,211,.1);border:1px solid rgba(168,242,211,.35);padding:12px 16px;font-size:14px}
-.fb-msg.ok:before{content:"✓";display:inline-grid;place-items:center;width:22px;height:22px;margin-right:10px;border-radius:50%;background:var(--mint);color:#06141c;font-weight:800;font-size:13px}
+.fb-result{margin-top:18px;padding:30px;border-radius:20px;text-align:center;border:1px solid rgba(168,242,211,.42);background:linear-gradient(145deg,rgba(168,242,211,.16),rgba(142,223,255,.07)),#102a2a;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.fb-result[hidden]{display:none}
+.fb-result.error{border-color:rgba(255,105,105,.65);background:linear-gradient(145deg,rgba(190,42,55,.28),rgba(100,20,35,.2)),#28151d}
+.fb-result-icon{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;margin:0 auto 14px;background:rgba(168,242,211,.18);color:#b9ffdf;font-size:25px;font-weight:800}
+.fb-result.error .fb-result-icon{background:rgba(255,75,90,.18);color:#ff8790}
+.fb-result h3{font-size:22px;margin:0 0 8px}
+.fb-result p{margin:0 auto 20px;max-width:560px;color:#c6d5dc;line-height:1.6;font-size:14px;white-space:pre-line}
+.fb-result.error h3{color:#ff9ba2}
 .fb button:disabled{opacity:.65;cursor:default}
 /* ---------- 07 CTA ---------- */
 .cta{padding:52px;border-radius:24px;background:linear-gradient(130deg,rgba(168,242,211,.16),rgba(142,223,255,.09) 50%,rgba(89,111,190,.14)),rgba(14,30,42,.3)}
@@ -381,6 +386,7 @@ footer{padding:30px 0 50px;color:#8195a4;font-size:12px;line-height:1.7}
    <div class="row">Юридическое лицо<span>ООО «Иван Калита»</span></div>
    <div class="row">ИНН<span>9715509547</span></div>
    <div class="row">ОГРН<span>1257700183828</span></div>
+   <div class="row">Адрес<span>г. Москва, ул. Гостиничная, д. 10, к. 5, пом. 18/1а</span></div>
   </div>
  </div>
 </section>
@@ -429,7 +435,7 @@ footer{padding:30px 0 50px;color:#8195a4;font-size:12px;line-height:1.7}
 
 <!-- 6b. FEEDBACK -->
 <section id="feedback" class="wrap" data-nav="feedback">
- <div class="head rv"><div class="kicker">06 · Обратная связь</div><h2>Оставьте заявку</h2><p class="sub">Заполните форму — заявка автоматически уйдёт на нашу почту, и мы свяжемся с вами.</p></div>
+ <div class="head rv"><div class="kicker">06 · Обратная связь</div><h2>Оставьте заявку</h2><p class="sub">Заполните форму — мы получим заявку и свяжемся с вами.</p></div>
  <form class="fb card rv" id="fb" novalidate>
   <input type="text" name="hp_website" id="fbHoney" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
   <div class="fb-grid">
@@ -437,9 +443,14 @@ footer{padding:30px 0 50px;color:#8195a4;font-size:12px;line-height:1.7}
    <div class="field full"><label for="em">Email <i>*</i></label><input id="em" name="email" type="email" autocomplete="email" placeholder="name@example.com" maxlength="254"></div>
    <div class="field full"><label for="cm">Комментарий <em>(необязательно)</em></label><textarea id="cm" name="message" maxlength="2000"></textarea></div>
   </div>
-  <div class="fb-ts"><div id="fbTurnstile"></div></div>
   <div class="fb-bottom"><button class="btn primary" id="fbSend" type="submit">Отправить заявку</button><div class="fb-msg" id="fbMsg" role="status" aria-live="polite">Обязательные поля отмечены *.</div></div>
  </form>
+ <div class="fb-result" id="fbResult" role="status" aria-live="polite" hidden>
+  <div class="fb-result-icon" id="fbResultIcon" aria-hidden="true">✓</div>
+  <h3 id="fbResultTitle">Заявка отправлена</h3>
+  <p id="fbResultText">Спасибо! Мы свяжемся с вами.</p>
+  <button class="btn secondary" id="fbAgain" type="button">Вернуться</button>
+ </div>
 </section>
 
 <!-- 7. CTA -->
@@ -468,7 +479,7 @@ footer{padding:30px 0 50px;color:#8195a4;font-size:12px;line-height:1.7}
 
 <footer class="wrap">
  <div class="frow"><div>ООО «Иван Калита» · ИНН 9715509547</div><div>Инвестиционное предложение · Информация представлена для ознакомления</div></div>
- <p>Указанные параметры займа и расчёты носят информационный характер. До принятия решения необходимо изучить условия договора, порядок выплат, риски и финансовые документы заёмщика.</p>
+ <p>Условия сотрудничества и перевозок согласовываются сторонами отдельно.</p>
 </footer>
 
 
@@ -477,46 +488,45 @@ footer{padding:30px 0 50px;color:#8195a4;font-size:12px;line-height:1.7}
  var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
  var fmt=function(n){return new Intl.NumberFormat('ru-RU').format(n).replace(/\u00a0|\u202f/g,' ')};
 
- // Feedback form -> Cloudflare Worker -> Telegram (Turnstile проверяется на стороне Worker)
- var WORKER_URL='https://ivankalita.yurashiry.workers.dev/',SITE_KEY='0x4AAAAAAGQgAI2Iv7idcEIE';
- var fb=$('#fb'),fbMsg=$('#fbMsg'),send=$('#fbSend'),tsToken='',tsId=null,busy=false;
+ // Feedback form -> Cloudflare Worker -> Telegram (без CAPTCHA)
+ var WORKER_URL='https://ivankalita.yurashiry.workers.dev/';
+ var fb=$('#fb'),fbMsg=$('#fbMsg'),send=$('#fbSend'),result=$('#fbResult'),resultTitle=$('#fbResultTitle'),resultText=$('#fbResultText'),resultIcon=$('#fbResultIcon'),again=$('#fbAgain'),busy=false;
  var val=function(id){return $('#'+id).value.trim()};
  function bad(id,on){$('#'+id).setAttribute('aria-invalid',on?'true':'false')}
  function say(text,kind){fbMsg.className='fb-msg'+(kind?' '+kind:'');fbMsg.textContent=text}
- // Turnstile: явная отрисовка после загрузки api.js
- window.onTurnstileLoad=function(){
-  try{
-   tsId=window.turnstile.render('#fbTurnstile',{sitekey:SITE_KEY,theme:'auto',action:'contact',language:'ru',
-    callback:function(t){tsToken=t},
-    'expired-callback':function(){tsToken=''},
-    'error-callback':function(){tsToken='';say('Не удалось загрузить проверку безопасности. Обновите страницу и попробуйте ещё раз.','err')}});
-  }catch(x){console.error('Turnstile render error',x)}
- };
- function resetTs(){tsToken='';try{if(window.turnstile&&tsId!==null)window.turnstile.reset(tsId)}catch(x){}}
+ function showResult(ok,title,reason){
+  fb.hidden=true;result.hidden=false;result.classList.toggle('error',!ok);
+  resultTitle.textContent=title;resultText.textContent=reason;
+  resultIcon.textContent=ok?'✓':'!';
+ }
+ function backToForm(){result.hidden=true;result.classList.remove('error');fb.hidden=false;busy=false;send.disabled=false;send.textContent='Отправить заявку';say('Обязательные поля отмечены *.');}
+ again.addEventListener('click',backToForm);
  function validate(){
   var first=null,checks={fn:val('fn').length>0,em:/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val('em'))};
   Object.keys(checks).forEach(function(k){bad(k,!checks[k]);if(!checks[k]&&!first)first=k});
   if(first){say('Проверьте выделенные поля: имя и корректный email обязательны.','err');$('#'+first).focus();return false}
   return true;
  }
- var ERR={captcha:'Проверка безопасности не пройдена. Попробуйте ещё раз.',invalid:'Проверьте данные формы и попробуйте ещё раз.',rate:'Слишком частые отправки. Подождите минуту и попробуйте снова.',forbidden:'Отправка с этого адреса сайта не разрешена.',server:'Сервис временно недоступен. Попробуйте позже.'};
- function done(){busy=false;send.disabled=false;send.textContent='Отправить заявку'}
+ var ERR={invalid:'Проверьте имя и адрес электронной почты. Исправьте данные и попробуйте снова.',rate:'Слишком частые отправки. Подождите минуту и попробуйте снова.',forbidden:'Адрес сайта не разрешён сервером. Обратитесь к администратору сайта.',server:'Сервер временно не смог обработать заявку. Попробуйте позже.',telegram:'Не удалось передать заявку в Telegram. Попробуйте позже или свяжитесь с нами напрямую.',method:'Сервер отклонил способ отправки заявки.'};
+ function fail(reason){showResult(false,'Заявка не отправлена',reason);}
  fb.addEventListener('submit',function(e){
   e.preventDefault();
   if(busy)return;
   if(!validate())return;
-  if(!tsToken){say('Дождитесь завершения проверки безопасности и повторите отправку.','err');return}
   busy=true;send.disabled=true;send.textContent='Отправляем…';say('Отправляем заявку…');
-  var ctrl=new AbortController(),timer=setTimeout(function(){ctrl.abort()},20000);
-  var payload={name:val('fn'),email:val('em'),message:val('cm'),_honey:$('#fbHoney').value,token:tsToken};
+  var ctrl=new AbortController(),timer=setTimeout(function(){ctrl.abort()},25000);
+  var payload={name:val('fn'),email:val('em'),message:val('cm'),_honey:$('#fbHoney').value};
   fetch(WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:ctrl.signal})
    .then(function(r){return r.json().catch(function(){return{}}).then(function(j){return{status:r.status,j:j}})})
    .then(function(x){
-    if(x.j&&x.j.ok===true){fb.reset();say('Спасибо! Заявка отправлена, мы свяжемся с вами.','ok');send.textContent='Отправлено';setTimeout(done,4000)}
-    else{console.warn('Form: ответ Worker',x.status,x.j);say(ERR[x.j&&x.j.error]||'Не удалось отправить заявку. Попробуйте позже.','err');done()}
+    if(x.j&&x.j.ok===true){fb.reset();showResult(true,'Заявка отправлена','Спасибо! Мы получили вашу заявку и свяжемся с вами.');}
+    else{console.warn('Form: ответ Worker',x.status,x.j);fail(ERR[x.j&&x.j.error]||'Сервер вернул ошибку ('+x.status+'). Попробуйте позже.');}
    })
-   .catch(function(err){console.error('Form: запрос не выполнен (сеть/CORS/таймаут)',err);say('Не удалось отправить заявку. Проверьте соединение и попробуйте ещё раз.','err');done()})
-   .then(function(){clearTimeout(timer);resetTs()});
+   .catch(function(err){
+    console.error('Form: запрос не выполнен (сеть/CORS/таймаут)',err);
+    fail(err&&err.name==='AbortError'?'Сервер не ответил в течение 25 секунд. Проверьте соединение и попробуйте ещё раз.':'Не удалось связаться с сервером. Проверьте интернет-соединение и попробуйте ещё раз.');
+   })
+   .then(function(){clearTimeout(timer);busy=false;send.disabled=false;send.textContent='Отправить заявку';});
  });
  ['fn','em'].forEach(function(id){$('#'+id).addEventListener('input',function(){bad(id,false)})});
 
@@ -558,6 +568,7 @@ footer{padding:30px 0 50px;color:#8195a4;font-size:12px;line-height:1.7}
  calc();
 })();
 </script>
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit" async defer></script>
+
 </body>
 </html>
+
